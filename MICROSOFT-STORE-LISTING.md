@@ -97,7 +97,7 @@ https://claw.viktim.xyz
 - 25-30s: Connections panel scroll, tagline card
 
 ## Submission Notes for Microsoft
-- Requires signing with an EV code-signing certificate (we already have one per package.json build config).
+- The Microsoft Store signs the package itself. There is no code-signing certificate for the website download yet.
 - Electron-builder produces an NSIS installer. To list on MS Store, we'll need to also produce an MSIX package. Add `"target": ["nsis", "msi", "appx"]` to `package.json > build.win` and re-build. MSIX submission may also require a Microsoft Partner Center manual review.
 - If MSIX path takes too long, the "app install from the web" card (Desktop App via Windows Package Manager) is a faster entry point — submit to `winget-pkgs` repo as a Manifest PR.
 
