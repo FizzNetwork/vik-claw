@@ -29,7 +29,10 @@
   <p class="meta">Effective 2026-12-24 &middot; Big Vik Claw (Beta) &middot; FizzNetwork.xyz / 1UP Media Group</p>
 
   <h2>What we collect</h2>
-  <p><strong>Nothing from the app.</strong> Big Vik Claw does not operate any servers that process your data. All AI model calls go directly from your machine to the provider you configured (Anthropic, OpenAI, DeepSeek, xAI, Ollama). All OAuth tokens and credentials are stored locally in <code>%APPDATA%\BigVik\vault\</code> on Windows (or the equivalent on macOS/Linux). We have no telemetry, no analytics endpoints, and no "home-call" pings.</p>
+  <p><strong>Nothing from the app.</strong> Big Vik Claw does not operate any servers that process your data. All AI model calls go directly from your machine to the provider you configured (Anthropic, OpenAI, DeepSeek, xAI, Ollama). All OAuth tokens and credentials are stored locally in <code>%APPDATA%\BigVik\vault\</code> on Windows (or the equivalent on macOS/Linux). We have no telemetry and no analytics in the app. It does make two simple checks: for a new version, and for our current news message.</p>
+
+  <h2>Updates and news banner</h2>
+  <p>When the app opens it asks GitHub whether there is a newer version. It also asks stats.1upnetwork.xyz for our current news message when it opens and once an hour. These requests carry nothing about you, your chats or your keys. Like any web request, they show the server your IP address, which ordinary access logs keep.</p>
 
   <h2>Download counter on this website</h2>
   <p>When you press a download button on claw.viktim.xyz, we add one to a counter for that platform. The counter uses no cookies and does not store your name or IP address. A scrambled code, made with a key that is replaced every day, stops the same press being counted twice. Like any website, our servers also keep ordinary access logs. The app itself is not part of this.</p>
@@ -59,6 +62,9 @@
   <p>Big Vik Claw has an <strong>opt-in</strong> feature to sync usage events to your 1UP Network XP engine (<code>stats.1upnetwork.xyz</code>). <strong>It is off by default</strong>. Nothing is sent unless you explicitly enable it in Settings.</p>
   <p>When enabled, BVC generates an anonymous install UUID (stored locally as <code>xp-sync.json</code>), fetches a JWT tied to that UUID, and sends only the events you've agreed to send. Event types include: app install, daily open, chat message sent, tool invocation, OAuth connector connected, brand card created, scheduled post created, scheduled post fired. No chat contents, no API keys, no file contents, no personally-identifying data leaves your machine — only the event name and a small metadata envelope (e.g. which tool was called).</p>
   <p>You can disable XP sync at any time from Settings → 1UP XP Sync. On disable, no further events are sent; previously-recorded events in your xp_ledger remain unless you request deletion via <a href="mailto:officialfizznet@gmail.com">email</a>.</p>
+
+  <h2>Chip store and model list</h2>
+  <p>When you open the VIKZBITZ chip store, the app downloads the chip list from vikzbitz.viktim.xyz. When you unlock a premium chip, the app sends your linked wallet's public address to vikzbitz.viktim.xyz to read its JOOZ balance. No private keys, API keys or chat content are sent. The model picker asks each AI provider you hold a key for for its current list of models, directly from your machine to that provider.</p>
 
   <h2>Children</h2>
   <p>Big Vik Claw is not directed at children under 13 and we do not knowingly collect data from anyone regardless of age (the app does not collect data).</p>
