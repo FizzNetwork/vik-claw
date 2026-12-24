@@ -309,5 +309,20 @@
   </div>
 </footer>
 
+<script>
+/* Counts presses on the download buttons. No cookies. If it fails, the download still works. */
+(function(){
+  function hit(e){
+    try{
+      if(!e.isTrusted||navigator.webdriver||(e.type==='auxclick'&&e.button!==1))return;
+      var a=e.target.closest&&e.target.closest('a[href*="/releases/download/"]');if(!a)return;
+      var h=a.href,f=/\.exe$/i.test(h)?'win':/mac-arm64\.dmg$/i.test(h)?'mac-arm64':/mac-x64\.dmg$/i.test(h)?'mac-x64':/\.AppImage$/i.test(h)?'linux':'';if(!f)return;
+      var u='https://stats.1upnetwork.xyz/api/dl',b=JSON.stringify({a:'bvc',f:f});
+      if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'text/plain'}))))fetch(u,{method:'POST',body:b,keepalive:true,mode:'no-cors'}).catch(function(){});
+    }catch(_){}
+  }
+  document.addEventListener('click',hit,true);document.addEventListener('auxclick',hit,true);
+})();
+</script>
 </body>
 </html>
